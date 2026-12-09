@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Headcheck: website security checker</title>
+  <meta name="description" content="Check how well a website protects its visitors. Get a security grade, a plain-language explanation of each result, and the exact fix for Apache, Nginx or WordPress.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Headcheck home">Headcheck</a>
+    <nav aria-label="Main">
+      <a href="#how">What it checks</a>
+      <a href="https://github.com/zain75/headcheck">Source code</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title">See how well a website protects its visitors.</h1>
+      <p class="lede">Enter an address to get a security grade, a plain-language explanation of every result, and the exact fix for your server or WordPress site.</p>
+
+      <form id="scan-form" class="scan-form" novalidate>
+        <label class="visually-hidden" for="url">Website address</label>
+        <div class="field">
+          <span class="field-prefix" aria-hidden="true">https://</span>
+          <input id="url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" autocapitalize="off" placeholder="yourwebsite.com" required>
+          <button id="scan-button" type="submit">Check website</button>
+        </div>
+      </form>
+      <p class="fineprint">A passive check: Headcheck makes one ordinary page request, the same as opening the site in a browser. Nothing is attacked, and nothing is stored.</p>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="report" class="report" hidden aria-labelledby="report-host"></section>
+
+    <section id="how" class="how" aria-labelledby="how-title">
+      <h2 id="how-title">What Headcheck looks at</h2>
+      <p class="how-intro">Fourteen checks in four groups. Each one is scored, explained in plain language, and comes with a fix you can copy.</p>
+      <div class="how-grid">
+        <div class="how-group">
+          <h3>HTTPS and certificate</h3>
+          <p>Whether the connection is encrypted, whether plain HTTP redirects to HTTPS, the TLS version, and whether browsers trust the certificate.</p>
+        </div>
+        <div class="how-group">
+          <h3>Security headers</h3>
+          <p>HSTS, Content-Security-Policy, clickjacking protection, X-Content-Type-Options, Referrer-Policy and Permissions-Policy.</p>
+        </div>
+        <div class="how-group">
+          <h3>Cookies</h3>
+          <p>Whether cookies set by the page carry the Secure, HttpOnly and SameSite flags that keep login sessions safe.</p>
+        </div>
+        <div class="how-group">
+          <h3>Information leaks</h3>
+          <p>Server versions, X-Powered-By headers and CMS version tags that tell attackers which known weaknesses to try.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Headcheck is built by <strong>Zain ul Abdin</strong>, a web developer and MSc Computer Security student at EPITA in Paris.</p>
+    <p class="footer-links">
+      <a href="https://www.linkedin.com/in/zainulabdinofficial/">LinkedIn</a>
+      <a href="mailto:thezainf7@gmail.com">thezainf7@gmail.com</a>
+      <a href="https://github.com/zain75">GitHub</a>
+    </p>
+  </footer>
+</body>
+</html>

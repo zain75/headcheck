@@ -1,0 +1,28 @@
+{
+  "name": "headcheck",
+  "version": "1.0.0",
+  "description": "A passive website security checker: grades HTTPS, security headers, cookies and information leaks, with copy-ready fixes for Apache, Nginx and WordPress.",
+  "main": "server.js",
+  "scripts": {
+    "build": "node scripts/copy-fonts.js",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "security",
+    "http-headers",
+    "csp",
+    "hsts",
+    "wordpress",
+    "owasp"
+  ],
+  "author": "Zain ul Abdin",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2"
+  }
+}
